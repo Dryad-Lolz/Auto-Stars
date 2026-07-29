@@ -28,9 +28,11 @@ async def main():
 
     except (ValueError, TypeError) as e:
         logger.critical(f"Ошибка в конфигурации или при запуске: {e}")
+        raise
 
     except Exception as e:
         logger.critical(f"Фатальная ошибка при запуске бота: {e}")
+        raise
 
 
 if __name__ == "__main__":
