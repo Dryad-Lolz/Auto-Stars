@@ -9,9 +9,9 @@ from pyrogram.errors import FloodWait
 
 from typing import List, Optional, Dict, Any
 
-from lolz import Lolz
 from config import Config
-from misc import ProcessedPostsManager
+from modules.lolz import Lolz
+from modules.misc import ProcessedPostsManager
 
 logger = logging.getLogger(__name__)
 
@@ -216,7 +216,7 @@ class TelegramStarsBot:
         if is_first_login:
             logger.info("Сессия Telegram не найдена. Запускаю процесс входа...")
         else:
-            choice = self.config.defualt_choice
+            choice = self.config.default_choice
 
             if choice == "2":
                 logger.info("Выбран режим парсинга существующих постов.")
