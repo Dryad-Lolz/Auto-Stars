@@ -32,7 +32,7 @@ class NotificationBot:
             keyboard = None
             if link:
                 keyboard = InlineKeyboardMarkup(
-                    inline_keyboard=[[InlineKeyboardButton(text=f"Перейти")]]
+                    inline_keyboard=[[InlineKeyboardButton(text=f"Перейти", url=link)]]
                 )
 
             if not reply_to:
