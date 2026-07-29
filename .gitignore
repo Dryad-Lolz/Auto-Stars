@@ -190,3 +190,4 @@ pip-selfcheck.json
 
 processed.txt
 *.log
+*.session

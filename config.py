@@ -40,23 +40,23 @@ class Config:
             )
 
             # Lolz
-            lolz_token = os.getenv(key="LOLZ_TOKEN", defualt=None)
-            lolz_thread_id = int(os.getenv(key="LOLZ_THREAD_ID", defualt=None))
+            lolz_token = os.getenv(key="LOLZ_TOKEN", default=None)
+            lolz_thread_id = int(os.getenv(key="LOLZ_THREAD_ID", default=None))
 
             # Stars
-            stars_count = int(os.getenv(key="STARS_COUNT", defualt=1))
+            stars_count = int(os.getenv(key="STARS_COUNT", default=1))
 
             # Misc
-            default_choice = int(os.getenv(key="DEFAULT_CHOICE", defualt=2))
-            start_page = max(int(os.getenv(key="START_PAGE", defualt=1)), 1)
+            default_choice = int(os.getenv(key="DEFAULT_CHOICE", default=2))
+            start_page = max(int(os.getenv(key="START_PAGE", default=1)), 1)
 
             check_interval = max(
-                float(os.getenv(key="CHECK_INTERVAL", defualt=30)), 0.2
+                float(os.getenv(key="CHECK_INTERVAL", default=30)), 0.2
             )  # 300r/60s для GET запросов, 60/300 = минимум
             api_delay = max(
-                float(os.getenv(key="API_DELAY", defualt=5)), 2
+                float(os.getenv(key="API_DELAY", default=5)), 2
             )  # 30r/60s для non-GET запросов, 60/30 = минимум
-            max_retries = int(os.getenv(key="MAX_RETRIES", defualt=3))
+            max_retries = int(os.getenv(key="MAX_RETRIES", default=3))
 
             enable_reply = (
                 os.getenv(key="ENABLE_REPLY", default="true")
