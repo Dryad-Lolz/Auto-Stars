@@ -2,7 +2,7 @@ import asyncio
 import logging
 
 from config import Config
-from utils.telegram import TelegramStarsBot
+from modules.telegram import TelegramStarsBot
 
 logger = logging.getLogger(__name__)
 
