@@ -99,7 +99,6 @@ class Config:
                 "max_retries": max_retries,
                 "enable_reply": enable_reply,
                 "skip_commented": skip_commented,
-                "reply_templates": self._load_replies(),
             }
 
         except:
