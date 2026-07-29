@@ -248,7 +248,3 @@ cython_debug/
 pyvenv.cfg
 .venv
 pip-selfcheck.json
-
-*.txt
-*.log
-*.session
