@@ -9,7 +9,7 @@ DOCKERFILE	?= Dockerfile
 all: push
 
 build:
-	docker build -f $(DOCKERFILE) -t $(IMAGE):$(TAG) -t $(IMAGE):latest
+	docker build -f $(DOCKERFILE) -t $(IMAGE):$(TAG) -t $(IMAGE):latest .
 
 push: build
 	docker push $(IMAGE):$(TAG)
