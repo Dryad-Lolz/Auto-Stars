@@ -16,17 +16,19 @@ class Config:
         try:
             reply_lines = []
             with open(file_path, "r", encoding="utf-8") as replies:
-                lines = replies.readlines()
-
-                for line_index, line in enumerate(lines):
+                for line in replies:
+                    line = line.rstrip("\n")
+                    if not line:
+                        continue
                     if " || " in line:
-                        options = line.split(" || ")
+                        options = [o.strip() for o in line.split(" || ")]
                     else:
                         options = [line]
+                    reply_lines.append(options)
 
-                    reply_lines[line_index] = options
+            return reply_lines if reply_lines else [["✓"]]
 
-        except:
+        except FileNotFoundError:
             return [["✓"]]
 
     def _load(self):
