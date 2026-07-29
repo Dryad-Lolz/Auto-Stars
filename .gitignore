@@ -188,6 +188,6 @@ pyvenv.cfg
 .venv
 pip-selfcheck.json
 
-processed.txt
+*.txt
 *.log
 *.session
