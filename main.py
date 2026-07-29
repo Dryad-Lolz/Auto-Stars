@@ -1,3 +1,4 @@
+import os
 import asyncio
 import logging
 
@@ -5,6 +6,17 @@ from config import Config
 from modules.telegram import TelegramStarsBot
 
 logger = logging.getLogger(__name__)
+
+
+def setup_logging():
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+        handlers=[
+            logging.FileHandler("logs/bot.log", encoding="utf-8"),
+            logging.StreamHandler(),
+        ],
+    )
 
 
 async def main():
@@ -21,14 +33,8 @@ async def main():
 
 
 if __name__ == "__main__":
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
-        handlers=[
-            logging.FileHandler("logs/bot.log", encoding="utf-8"),
-            logging.StreamHandler(),
-        ],
-    )
+    os.makedirs("logs", exist_ok=True)
+    setup_logging()
 
     try:
         asyncio.run(main())
