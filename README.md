@@ -45,6 +45,15 @@
    docker compose -f examples/docker-compose.yml logs -f
    ```
 
+## Запуск без Docker
+
+```bash
+pip install -r requirements.txt
+cp examples/.env.example .env
+# отредактируйте .env
+python main.py
+```
+
 > При первом запуске (если используете Pyrogram напрямую) потребуется интерактивная авторизация в Telegram.
 
 ## Конфигурация
@@ -83,12 +92,3 @@
 ```
 
 Если файл пустой — используется `✓`.
-
-## Запуск без Docker
-
-```bash
-pip install -r requirements.txt
-cp examples/.env.example .env
-# отредактируйте .env
-python main.py
-```
