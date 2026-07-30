@@ -92,19 +92,3 @@ cp examples/.env.example .env
 # отредактируйте .env
 python main.py
 ```
-
-## Разработка
-
-Проект использует Gitea Actions для автоматической сборки Docker-образов.
-
-- `main` ветка — стабильные сборки
-- `dev` ветка — тестовые сборки
-
-Для локальной сборки:
-```bash
-docker build -t auto-stars .
-```
-
-## Лицензия
-
-MIT
