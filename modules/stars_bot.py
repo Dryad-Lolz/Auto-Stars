@@ -316,7 +316,7 @@ class TelegramStarsBot:
                 else:
                     logger.info("Тему нельзя поднять.")
 
-                logger.info(f"Ожидание {self.config.check_interval} секунд...")
+                logger.info(f"Ожидание {self.config.bump_check_interval} секунд...")
                 await asyncio.sleep(self.config.bump_check_interval)
 
             except KeyboardInterrupt:
@@ -373,7 +373,7 @@ class TelegramStarsBot:
 
             # _main_loop - Основной цикл для остлеживания темы
             # _bump_look - Цикл для авто-поднятия темы
-            await asyncio.gather(await self._main_loop(), await self._bump_loop())
+            await asyncio.gather(self._main_loop(), self._bump_loop())
 
         finally:
             if self.client and self.client.is_connected:
