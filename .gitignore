@@ -189,5 +189,6 @@ pyvenv.cfg
 pip-selfcheck.json
 
 *.txt
+*.txt
 *.log
 *.session
