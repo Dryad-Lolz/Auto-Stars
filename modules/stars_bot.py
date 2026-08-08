@@ -162,23 +162,27 @@ class TelegramStarsBot:
             return False
 
         try:
-            thread = await self.lolz_api.get_thread(thread_id=self.config.thread_id)
-            thread_text = thread.get("post_body", "")
+            thread = await self.lolz_api.get_thread(
+                thread_id=self.config.lolz_thread_id
+            )
+            thread_text = thread["first_post"].get("post_body", "")
 
             # Check if captcha already exists in thread
             if "[spoiler=Капча" in thread_text:
-                logger.info(f"Капча уже существует в теме {self.config.thread_id}, пропускаю добавление.")
+                logger.info(
+                    f"Капча уже существует в теме {self.config.lolz_thread_id}, пропускаю добавление."
+                )
                 return True
 
             captcha_wrapper = f"\n\n[spoiler=Капча (обязательно);align=center][CENTER]{captcha_text}[/CENTER][/spoiler]"
             thread_text += captcha_wrapper
 
             await self.lolz_api.edit_thread(
-                thread_id=self.config.thread_id, post_body=thread_text
+                thread_id=self.config.lolz_thread_id, post_body=thread_text
             )
 
             logger.info(
-                f"Тема {self.config.thread_id} отредактирована. Текст с капчей добавлен"
+                f"Тема {self.config.lolz_thread_id} отредактирована. Текст с капчей добавлен"
             )
             return True
 
