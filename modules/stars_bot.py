@@ -427,30 +427,6 @@ class TelegramStarsBot:
         if is_first_login:
             logger.info("Сессия Telegram не найдена. Запускаю процесс входа...")
         else:
-            if self.config.default_choice == 2:
-                logger.info("Выбран режим парсинга существующих постов.")
-                self.client = Client(
-                    name=self.SESSION_NAME,
-                    api_id=self.config.api_id,
-                    api_hash=self.config.api_hash,
-                )
-
-                try:
-                    await self.client.start()
-                    await self.parse_existing_posts()
-                except Exception as e:
-                    logger.error(f"Ошибка при парсинге существующих постов: {e}")
-                    raise
-                finally:
-                    if self.client and self.client.is_connected:
-                        await self.client.stop()
-
-                logger.info(
-                    "Парсинг завершен. Все существующие посты добавлены в обработанные."
-                )
-
-                return
-
             self.start_page = self.config.start_page
 
         self.client = Client(
