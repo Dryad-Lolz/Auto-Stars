@@ -19,13 +19,7 @@ class Config:
         logger.info("Конфигурация успешно загружена.")
 
     def _load_replies(self, file_path: str = "storage/replies.txt"):
-        script_ad_reply = [
-            o.strip()
-            for o in str(
-                "Скрипт для авто-раздачи :da: [ad][UNFURL]https://lolz.team/threads/10187517/[/UNFURL][/ad] || Сиськи, сливы 18+ [ad][UNFURL]https://lolz.team/threads/10187517/[/UNFURL][/ad] || Твой помощник для авто-раздачи :animeyessir: [ad][UNFURL]https://lolz.team/threads/10187517/[/UNFURL][/ad]"
-            ).split(" || ")
-        ]
-        default_replies = [["✓"], script_ad_reply]
+        default_replies = [["✓"]]
 
         try:
             reply_lines = []
@@ -40,7 +34,6 @@ class Config:
                         options = [line]
 
                     reply_lines.append(options)
-                reply_lines.append(script_ad_reply)
 
             return reply_lines if reply_lines else default_replies
 
