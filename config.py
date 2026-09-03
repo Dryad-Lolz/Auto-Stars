@@ -33,12 +33,27 @@ class Config:
                     else:
                         options = [line]
 
+                    # Convert literal \n to actual newlines
+                    options = [opt.replace("\\n", "\n") for opt in options]
                     reply_lines.append(options)
 
             return reply_lines if reply_lines else default_replies
 
         except FileNotFoundError:
             return default_replies
+
+    def _load_ads(self, file_path: str = "storage/ads.txt"):
+        """Load ads from file, one ad per file (can be multi-line)"""
+        try:
+            with open(file_path, "r", encoding="utf-8") as f:
+                ad_content = f.read().strip()
+                if ad_content:
+                    # Convert literal \n to actual newlines
+                    return ad_content.replace("\\n", "\n")
+                return None
+        except FileNotFoundError:
+            logger.warning(f"Ad file {file_path} not found")
+            return None
 
     def _load_captcha(self, file_path: str = "storage/captcha.txt"):
         default_captcha = (
@@ -137,6 +152,14 @@ class Config:
                 raise ConfigError(
                     "ENABLE_CAPTCHA установлен, но CAPTCHA_ANSWER не задан"
                 )
+
+            # Ads
+            enable_ads = (
+                os.getenv(key="ENABLE_ADS", default="false")
+            ).lower() == "true"
+            ads_probability = max(
+                0.0, min(1.0, float(os.getenv(key="ADS_PROBABILITY", default=0.3)))
+            )  # Clamp between 0.0 and 1.0
 
             proxy_telegram = (
                 os.getenv(key="PROXY_TELEGRAM", default="false")
@@ -296,6 +319,9 @@ class Config:
                 "enable_captcha": enable_captcha,
                 "captcha_answer": captcha_answer,
                 "captcha_check_interval": captcha_check_interval,
+                # Ads
+                "enable_ads": enable_ads,
+                "ads_probability": ads_probability,
                 # Proxy
                 "proxy_telegram": proxy_telegram,
                 "proxy_lolz": proxy_lolz,
