@@ -292,8 +292,17 @@ class TelegramStarsBot:
                 for reply_options in replies:
                     reply_message = random.choice(reply_options)
                     await self.lolz_api.create_comment(post_id, reply_message)
-
                     await asyncio.sleep(self.config.api_delay)
+
+                # Send ad as a separate comment wrapped in spoiler if enabled
+                if self.config.enable_ads:
+                    ad_content = self.config._load_ads()
+                    if ad_content:
+                        # Wrap ad in spoiler with align=center
+                        ad_wrapped = f"[ad=align=center]{ad_content}[/ad]"
+                        await self.lolz_api.create_comment(post_id, ad_wrapped)
+                        logger.info(f"Отправлена реклама к посту {post_id}")
+                        await asyncio.sleep(self.config.api_delay)
 
                 if self.notification_bot:
                     await self.notification_bot.success(
