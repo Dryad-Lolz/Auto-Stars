@@ -156,8 +156,8 @@ class NotificationBot:
 
             message = (
                 f"🚩 Новый ответ в теме {thread_link}:\n\n"
-                f"▫️ <b>Пользователь</b>: {user_link}\n"
-                f"▫️ <b>Ссылки</b>: {links_msg}"
+                f"▪️ <b>Пользователь</b>: {user_link}\n"
+                f"▪️ <b>Ссылки</b>: {links_msg}"
             )
 
             post_message_id = await self._notify(message=message, link=permalink)
@@ -182,8 +182,8 @@ class NotificationBot:
             )
             message = (
                 f"🌟 Звезда отправлена:\n\n"
-                f"▫️ <b>Количество</b>: {self.config.stars_count}\n"
-                f'▫️ <b>Ссылка на сообщение</b>: <a href="{link}">тык</a>'
+                f"▪️ <b>Количество</b>: {self.config.stars_count}\n"
+                f'▪️ <b>Ссылка на сообщение</b>: <a href="{link}">тык</a>'
             )
 
             success_message_id = await self._notify(
@@ -209,7 +209,7 @@ class NotificationBot:
             )
             message = (
                 f"❌ Не удалось отправить звезду:\n\n"
-                f"▫️ <b>Причина</b>: <code>{reason}</code>"
+                f"▪️ <b>Причина</b>: <code>{reason}</code>"
             )
 
             failure_message_id = await self._notify(
