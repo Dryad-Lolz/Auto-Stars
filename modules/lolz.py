@@ -98,7 +98,7 @@ class Lolz:
             if post_body:
                 thread = await self.get_thread(thread_id=thread_id)
 
-                # Чтобы отредактировать соддержимое темы - надо отредактировать первый пост
+                # Чтобы отредактировать содержимое темы - надо отредактировать первый пост
                 post = thread.get("first_post", {})
                 post_id = post.get("post_id")
 
@@ -144,7 +144,9 @@ class Lolz:
             thread = await self.get_thread(thread_id=thread_id)
 
         try:
-            return thread.get("permissions", {}).get("bump", {}).get("can", False)
+            # С недавних пор объект bump находится на верхнем уровне треда,
+            # а не внутри permissions.
+            return thread.get("bump", {}).get("can", False)
         except (KeyError, AttributeError, TypeError) as e:
             logger.error(f"Неверная структура темы для проверки поднятия: {e}")
             return False
@@ -280,7 +282,8 @@ class Lolz:
                 raise ValueError("Необходимо указать post_id или post")
             post = await self.get_post(post_id=post_id)
 
-        return post.get("post_comment_count", 0) > 0
+        # поле переименовано: post_comment_count -> comment_count
+        return post.get("comment_count", 0) > 0
 
     async def create_comment(self, post_id: int, comment_body: str) -> bool:
         logger.info(f"Публикую комментарий к посту {post_id}...")

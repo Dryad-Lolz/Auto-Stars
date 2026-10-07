@@ -1,9 +1,8 @@
 import logging
 
 from aiogram import Bot
-
-from aiohttp import BasicAuth
-from aiogram.client.session.aiohttp import AiohttpSession
+from aiobothttp import BasicAuth
+from aiogram.client.session.aiobothttp import AiohttpSession
 
 from aiogram.enums import ParseMode
 from aiogram.client.default import DefaultBotProperties
@@ -123,12 +122,22 @@ class NotificationBot:
         try:
             thread = post.get("thread")
 
-            thread_title = thread.get("thread_title")
-            permalink = post.get("links").get("permalink")
-            thread_link = f'<a href="{permalink}">{thread_title}</a>'
+            # В новой структуре у треда поле заголовка называется title
+            # (раньше в items оно приходило как thread_title).
+            thread_title = thread.get("title")
+            # Готовая ссылка на пост берётся из view_url
+            # (раньше ссылку собирали из вложенного links.permalink).
+            permalink = post.get("view_url")
+            thread_link = (
+                f'<a href="{permalink}">{thread_title}</a>'
+                if permalink
+                else thread_title
+            )
 
-            poster_username = post.get("poster_username")
-            poster_user_id = post.get("poster_user_id")
+            # Поля автора переименованы: poster_username -> username,
+            # poster_user_id -> user_id.
+            poster_username = post.get("username")
+            poster_user_id = post.get("user_id")
             poster_link = f"https://lolz.team/members/{poster_user_id}"
             user_link = f'<a href="{poster_link}">{poster_username}</a>'
 
@@ -146,9 +155,9 @@ class NotificationBot:
             links_msg += "</blockquote>"
 
             message = (
-                f"🚩 Новый ответ в теме {thread_link}:\n\n"
-                f"▪️ <b>Пользователь</b>: {user_link}\n"
-                f"▪️ <b>Ссылки</b>: {links_msg}"
+                f"🩩 Новый ответ в теме {thread_link}:\n\n"
+                f"▫️ <b>Пользователь</b>: {user_link}\n"
+                f"▫️ <b>Ссылки</b>: {links_msg}"
             )
 
             post_message_id = await self._notify(message=message, link=permalink)
@@ -172,9 +181,9 @@ class NotificationBot:
                 self.config.stars_count,
             )
             message = (
-                f"🌟 Звезда отправлена:\n\n"
-                f"▪️ <b>Количество</b>: {self.config.stars_count}\n"
-                f'▪️ <b>Ссылка на сообщение</b>: <a href="{link}">тык</a>'
+                f"🌏 Звезда отправлена:\n\n"
+                f"▫️ <b>Количество</b>: {self.config.stars_count}\n"
+                f'▫️ <b>Ссылка на сообщение</b>: <a href="{link}">тык</a>'
             )
 
             success_message_id = await self._notify(
@@ -193,13 +202,14 @@ class NotificationBot:
         self, post: Dict[str, Any], reason: str, post_message_id: int
     ) -> Optional[int]:
         try:
-            permalink = post.get("links", {}).get("permalink")
+            # Готовая ссылка берётся из view_url.
+            permalink = post.get("view_url")
             logger.warning(
                 "Не удалось отправить звезду: reason=%r, link=%s", reason, permalink
             )
             message = (
                 f"❌ Не удалось отправить звезду:\n\n"
-                f"▪️ <b>Причина</b>: <code>{reason}</code>"
+                f"▫️ <b>Причина</b>: <code>{reason}</code>"
             )
 
             failure_message_id = await self._notify(
