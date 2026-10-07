@@ -1,8 +1,8 @@
 import logging
 
 from aiogram import Bot
-from aiobothttp import BasicAuth
-from aiogram.client.session.aiobothttp import AiohttpSession
+from aiohttp import BasicAuth
+from aiogram.client.session.aiohttp import AiohttpSession
 
 from aiogram.enums import ParseMode
 from aiogram.client.default import DefaultBotProperties
@@ -34,7 +34,7 @@ class NotificationBot:
                         "Инициализация Telegram бота с прокси: %s://%s:%s (с авторизацией)",
                         config.proxy_protocol,
                         config.proxy_host,
-                        config.proxy_port
+                        config.proxy_port,
                     )
                     auth = BasicAuth(
                         login=config.proxy_username, password=config.proxy_password
@@ -45,7 +45,7 @@ class NotificationBot:
                         "Инициализация Telegram бота с прокси: %s://%s:%s (без авторизации)",
                         config.proxy_protocol,
                         config.proxy_host,
-                        config.proxy_port
+                        config.proxy_port,
                     )
                     self.session = AiohttpSession(proxy=proxy)
 
@@ -155,7 +155,7 @@ class NotificationBot:
             links_msg += "</blockquote>"
 
             message = (
-                f"🩩 Новый ответ в теме {thread_link}:\n\n"
+                f"🚩 Новый ответ в теме {thread_link}:\n\n"
                 f"▫️ <b>Пользователь</b>: {user_link}\n"
                 f"▫️ <b>Ссылки</b>: {links_msg}"
             )
@@ -181,7 +181,7 @@ class NotificationBot:
                 self.config.stars_count,
             )
             message = (
-                f"🌏 Звезда отправлена:\n\n"
+                f"🌟 Звезда отправлена:\n\n"
                 f"▫️ <b>Количество</b>: {self.config.stars_count}\n"
                 f'▫️ <b>Ссылка на сообщение</b>: <a href="{link}">тык</a>'
             )
