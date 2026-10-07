@@ -101,7 +101,7 @@ class TelegramStarsBot:
 
                         if fetched_id is None:
                             logger.error(
-                                f"Не удалось найти сообщения в канале https://t.me/{channel}"
+                                f"Не удалось найти сообщений в канале https://t.me/{channel}"
                             )
                             return False
 
@@ -164,7 +164,8 @@ class TelegramStarsBot:
             thread = await self.lolz_api.get_thread(
                 thread_id=self.config.lolz_thread_id
             )
-            thread_text = thread["first_post"].get("post_body", "")
+            # Тело темы теперь лежит в first_post.message (раньше было post_body).
+            thread_text = thread["first_post"].get("message", "")
 
             # Pattern to match the captcha spoiler block
             captcha_pattern = (
@@ -221,14 +222,16 @@ class TelegramStarsBot:
         # Only fetch full post data for unprocessed posts
         post = await self.lolz_api.get_post(post_id=post_id)
 
-        poster_user_id = post.get("poster_user_id")
-        poster_username = post.get("poster_username", "Неизвестный пользователь")
+        # Поля переименованы: poster_user_id -> user_id, poster_username -> username
+        poster_user_id = post.get("user_id")
+        poster_username = post.get("username", "Неизвестный пользователь")
 
         logger.info(
             f"Найден новый пост для обработки: ID {post_id} (от {poster_username})"
         )
 
-        post_content = post.get("post_body_html") or post.get("post_body")
+        # Тело поста переименовано: post_body_html -> message_html, post_body -> message
+        post_content = post.get("message_html") or post.get("message")
         if not post_content:
             logger.warning(f"У поста {post_id} отсутствует содержимое. Пропускаем.")
             self.processed_manager.mark_processed(post_id)
@@ -479,7 +482,7 @@ class TelegramStarsBot:
             logger.info(f"Проверка начинается со страницы: {self.start_page}")
             logger.info("Бот в работе. Для остановки нажмите Ctrl+C.")
 
-            # _main_loop - Основной цикл для остлеживания темы
+            # _main_loop - Основной цикл для отслеживания темы
             # _bump_loop - Цикл для авто-поднятия темы
             # _captcha_loop - Цикл для обновления капчи
 
