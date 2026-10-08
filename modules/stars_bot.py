@@ -26,13 +26,30 @@ class TelegramLinkExtractor:
             r'data-telegram-post="([a-zA-Z0-9_]+/\d+)"',
         ]
 
-        all_matches = {
-            f"https://t.me/{match}"
-            for p in patterns
-            for match in re.findall(p, text, re.I)
-        }
+        all_matches = set()
+        for p in patterns:
+            matches = re.findall(p, text, re.I)
+            for match in matches:
+                normalized = f"https://t.me/{match}"
+                all_matches.add(normalized)
 
-        return list(all_matches)
+        # Filter out channel-only links if we have the same channel with a message ID
+        # e.g., if we have both "t.me/channel" and "t.me/channel/123", keep only "t.me/channel/123"
+        filtered = set()
+        for link in all_matches:
+            # Check if this is a channel-only link
+            if "/" not in link.split("t.me/")[1]:
+                channel = link.split("t.me/")[1]
+                # Check if we have a full version of this channel
+                has_full_version = any(
+                    other_link.startswith(f"https://t.me/{channel}/")
+                    for other_link in all_matches
+                )
+                if has_full_version:
+                    continue  # Skip channel-only link
+            filtered.add(link)
+
+        return list(filtered)
 
     @staticmethod
     def parse(link: str) -> Optional[tuple[str, Optional[int]]]:
@@ -84,9 +101,9 @@ class TelegramStarsBot:
             logger.info("Не найдено постов для добавления в обработанные.")
 
     async def send_star(self, channel: str, message_id: Optional[int] = None) -> bool:
-        if not hasattr(self.client, "send_paid_reaction"):
-            logger.error("Платные реакции недоступны. Отправка 'звезд' невозможна.")
-            return False
+        # if not hasattr(self.client, "send_paid_reaction"):
+        #     logger.error("Платные реакции недоступны. Отправка 'звезд' невозможна.")
+        #     return False
 
         try:
             for attempt in range(self.config.max_retries):
