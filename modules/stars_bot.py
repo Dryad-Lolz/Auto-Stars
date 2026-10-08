@@ -21,7 +21,7 @@ class TelegramLinkExtractor:
     @staticmethod
     def extract(text: str) -> List[str]:
         patterns = [
-            r"https?://(?:www\.)?(?:t\.me|telegram\.me)/([a-zA-Z0-9_]+(?:/\d+)?)",
+            r"https?://(?:www\.)?(?:t\.me|telegram\.me)/([a-zA-Z0-9_]+/\d+|[a-zA-Z0-9_]+)(?:[^\w/]|$)",
             r"\[MEDIA=telegram\]([a-zA-Z0-9_]+(?:/\d+)?)\[/MEDIA\]",
             r'data-telegram-post="([a-zA-Z0-9_]+/\d+)"',
         ]
