@@ -101,9 +101,9 @@ class TelegramStarsBot:
             logger.info("Не найдено постов для добавления в обработанные.")
 
     async def send_star(self, channel: str, message_id: Optional[int] = None) -> bool:
-        # if not hasattr(self.client, "send_paid_reaction"):
-        #     logger.error("Платные реакции недоступны. Отправка 'звезд' невозможна.")
-        #     return False
+        if not hasattr(self.client, "send_paid_reaction"):
+            logger.error("Платные реакции недоступны. Отправка 'звезд' невозможна.")
+            return False
 
         try:
             for attempt in range(self.config.max_retries):
