@@ -307,7 +307,7 @@ class TelegramStarsBot:
             if poster_user_id:
                 replies = self.config._load_replies()
                 for reply_options in replies:
-                    reply_message = random.choice(reply_options)
+                    reply_message = f"[userids={poster_user_id};align=left]{random.choice(reply_options)}[/userids]"
                     await self.lolz_api.create_comment(post_id, reply_message)
                     await asyncio.sleep(self.config.api_delay)
 
