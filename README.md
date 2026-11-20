@@ -1,4 +1,4 @@
-# ⭐ Auto-Stars-Improved
+# ⭐ Auto Stars Improved
 
 Бот для автоматической отправки Telegram Stars пользователям, которые оставляют посты в указанной теме на форуме Lolz.team.
 
