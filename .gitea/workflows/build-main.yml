@@ -5,10 +5,10 @@ on:
     branches:
       - main
     paths:
-      - '**.py'
-      - 'requirements.txt'
-      - 'Dockerfile'
-      - '.gitea/workflows/**'
+      - "**.py"
+      - "requirements.txt"
+      - "Dockerfile"
+      - ".gitea/workflows/**"
 
 jobs:
   build:
@@ -29,9 +29,13 @@ jobs:
           username: ${{ secrets.REGISTRY_USERNAME }}
           password: ${{ secrets.REGISTRY_PASSWORD }}
 
-      - name: Get short commit SHA
+      - name: Get image name and short commit SHA
         id: vars
-        run: echo "SHORT_SHA=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          echo "IMAGE_NAME=$(printf '%s' "$REPOSITORY" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+          echo "SHORT_SHA=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Build and push with cache
         uses: docker/build-push-action@v5
@@ -40,10 +44,10 @@ jobs:
           file: Dockerfile
           push: true
           tags: |
-            git.sakamoto.best/lolz/auto-stars:${{ steps.vars.outputs.SHORT_SHA }}
-            git.sakamoto.best/lolz/auto-stars:latest
-          cache-from: type=registry,ref=git.sakamoto.best/lolz/auto-stars:buildcache
-          cache-to: type=registry,ref=git.sakamoto.best/lolz/auto-stars:buildcache,mode=max
+            git.sakamoto.best/${{ steps.vars.outputs.IMAGE_NAME }}:${{ steps.vars.outputs.SHORT_SHA }}
+            git.sakamoto.best/${{ steps.vars.outputs.IMAGE_NAME }}:latest
+          cache-from: type=registry,ref=git.sakamoto.best/${{ steps.vars.outputs.IMAGE_NAME }}:buildcache
+          cache-to: type=registry,ref=git.sakamoto.best/${{ steps.vars.outputs.IMAGE_NAME }}:buildcache,mode=max
           provenance: false
           sbom: false
           build-args: |
