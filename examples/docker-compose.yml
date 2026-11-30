@@ -3,6 +3,8 @@ name: auto-stars
 services:
   auto-stars:
     image: git.sakamoto.best/lolz/auto-stars:latest
+    # Или используйте образ из GitHub Container Registry (GHCR)
+    # image: ghcr.io/lolz/auto-stars:latest
     user: ${UID:-1000}:${GID:-1000}
 
     volumes:
